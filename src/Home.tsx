@@ -3,6 +3,7 @@ import real_self_img from './img/real_self.webp';
 import wooper_img from './img/wooper.png';
 import Projects from './markside_components/Projects';
 import Wooperdex from './markside_components/Wooperdex';
+import LinkIcon from './markside_components/LinkIcon';
 
 function Home() {
     return (
@@ -49,13 +50,13 @@ function Home() {
                         <div className='half-container-content'>
                             <h1 className='blue-league-title'>Misc Links</h1>
                             <ul>
-                                <li className='misc-links-list-item'>- <a href="https://www.linkedin.com/in/aymen-nhaila-9ab6b5319/" className='misc-links-title'>LinkedIn</a>, my professional profile</li>
-                                <li className='misc-links-list-item'>- <a href="https://github.com/lurantys/" className='misc-links-title'>GitHub</a>, where you can find all my code</li>
-                                <li className='misc-links-list-item'>- <a href="https://leetcode.com/u/lurantys/" className='misc-links-title'>LeetCode</a>, (i'm not that active)</li>
-                                <li className='misc-links-list-item'>- <a href="mailto:a.nhaila@aui.ma" className='misc-links-title'>Email</a>, for professional purposes</li>
+                                <li className='misc-links-list-item'><a href="https://www.linkedin.com/in/aymen-nhaila-9ab6b5319/" className='misc-links-title'><LinkIcon name='linkedin' />LinkedIn</a>, my professional profile</li>
+                                <li className='misc-links-list-item'><a href="https://github.com/lurantys/" className='misc-links-title'><LinkIcon name='github' />GitHub</a>, where you can find all my code</li>
+                                <li className='misc-links-list-item'><a href="https://leetcode.com/u/lurantys/" className='misc-links-title'><LinkIcon name='leetcode' />LeetCode</a>, (i'm not that active)</li>
+                                <li className='misc-links-list-item'><a href="mailto:a.nhaila@aui.ma" className='misc-links-title'><LinkIcon name='email' />Email</a>, for professional purposes</li>
                                 <hr></hr>
-                                <li className='misc-links-list-item'>- <a href="https://www.instagram.com/bynhaila/" className='misc-links-title'>Instagram</a>, if you know me personally</li>
-                            <li className='misc-links-list-item'>- <a href={process.env.PUBLIC_URL + '/Resume_NHAILAAymen.pdf'} className='misc-links-title'>Resume</a>, check it out!</li>
+                                <li className='misc-links-list-item'><a href="https://www.instagram.com/bynhaila/" className='misc-links-title'><LinkIcon name='instagram' />Instagram</a>, if you know me personally</li>
+                            <li className='misc-links-list-item'><a href={process.env.PUBLIC_URL + '/Resume_NHAILAAymen.pdf'} className='misc-links-title'><LinkIcon name='resume' />Resume</a>, check it out!</li>
                             </ul>
                         </div>
                         <img src={wooper_img} alt="Wooper" className='wooper-decoration' />

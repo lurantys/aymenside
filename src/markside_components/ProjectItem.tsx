@@ -2,6 +2,10 @@ import hanaHome from "../img/hana-home.png";
 import stockatfishAnalysis from "../img/stockatfish-analysis.png";
 import poststashInstagram from "../img/poststash-instagram.png";
 import nwordleBattle from "../img/nwordle-battle.png";
+import hirodenLogo from "../img/logos/hiroden.svg";
+import hackClubLogo from "../img/logos/hackclub.svg";
+import eikeiLogo from "../img/logos/eikei.svg";
+import auiLogo from "../img/logos/aui.png";
 
 interface ProjectItemProps {
     title: string
@@ -14,6 +18,7 @@ interface ProjectItemProps {
     details?: string[]
     technologies?: string[]
     screenshots?: { src: string; alt: string; caption: string }[]
+    logo?: { src: string; alt: string; fill?: boolean }
 }
 
 function ProjectItem(props: ProjectItemProps): JSX.Element {
@@ -58,13 +63,20 @@ function ProjectItem(props: ProjectItemProps): JSX.Element {
                     {props.subtext !== undefined ? <p className='project-subtext'>{props.subtext}</p> : null}
                     <a className='project-detail-link' href={props.link} target='_blank' rel='noreferrer'>Visit {props.title} ↗</a>
                 </div>
-            </details> : <>
-                <div className='project-title'><a className='project-title-link' href={props.link}>{props.title}</a></div>
-                {metaParts.length > 0 ? <div className='project-meta'>{metaParts.join(' · ')}</div> : null}
-                <div className='project-desc'>{descriptionText}</div>
-                {props.subtext !== undefined ? <div className='project-subtext'>{props.subtext}</div> : null}
-            </>}
-            <hr className='project-divide'></hr>
+            </details> : <div className='project-row'>
+                {props.logo !== undefined ? (
+                    <span className={'project-logo' + (props.logo.fill ? ' project-logo-fill' : '')}>
+                        <img src={props.logo.src} alt={props.logo.alt} />
+                    </span>
+                ) : null}
+                <div className='project-body'>
+                    <div className='project-title'><a className='project-title-link' href={props.link}>{props.title}</a></div>
+                    {metaParts.length > 0 ? <div className='project-meta'>{metaParts.join(' · ')}</div> : null}
+                    <div className='project-desc'>{descriptionText}</div>
+                    {props.subtext !== undefined ? <div className='project-subtext'>{props.subtext}</div> : null}
+                </div>
+            </div>}
+            <hr className={'project-divide' + (props.logo !== undefined ? ' project-divide-indented' : '')}></hr>
         </div>
     )
 }
@@ -75,6 +87,7 @@ export const ALL_PROJECT_ITEMS: Map<string, JSX.Element[]> = new Map<string, JSX
     ["Experience", [
         <ProjectItem
             key="hiroden"
+            logo={{ src: hirodenLogo, alt: "Hiroshima Electric Railway logo" }}
             title="Data Science Intern"
             description={["Built", "AI models", "for", "accident prevention", "using machine learning and data analysis to improve safety systems"]}
             subtext={undefined}
@@ -84,6 +97,7 @@ export const ALL_PROJECT_ITEMS: Map<string, JSX.Element[]> = new Map<string, JSX
         />,
         <ProjectItem
             key="neighborhood"
+            logo={{ src: hackClubLogo, alt: "Hack Club logo", fill: true }}
             title="Hack Club Neighborhood"
             description={["Spent a month living in a", "San Francisco hacker house", "with a global cohort of student builders, shipping and showcasing", "coding projects", "through rapid prototyping and", "peer-to-peer learning"]}
             subtext={undefined}
@@ -203,6 +217,7 @@ export const ALL_PROJECT_ITEMS: Map<string, JSX.Element[]> = new Map<string, JSX
     ["Education", [
         <ProjectItem
             key="eikei"
+            logo={{ src: eikeiLogo, alt: "Eikei University of Hiroshima logo" }}
             title="Eikei University of Hiroshima"
             description={["Exchange", "Program"]}
             subtext={undefined}
@@ -212,6 +227,7 @@ export const ALL_PROJECT_ITEMS: Map<string, JSX.Element[]> = new Map<string, JSX
         />,
         <ProjectItem
             key="aui"
+            logo={{ src: auiLogo, alt: "Al Akhawayn University logo", fill: true }}
             title="Al Akhawayn University"
             description={["Bachelor's degree in", "Computer Science"]}
             subtext={undefined}
