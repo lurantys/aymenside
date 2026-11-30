@@ -1,6 +1,7 @@
 import hanaHome from "../img/hana-home.png";
 import stockatfishAnalysis from "../img/stockatfish-analysis.png";
 import poststashInstagram from "../img/poststash-instagram.png";
+import nwordleBattle from "../img/nwordle-battle.png";
 
 interface ProjectItemProps {
     title: string
@@ -124,6 +125,11 @@ export const ALL_PROJECT_ITEMS: Map<string, JSX.Element[]> = new Map<string, JSX
                 "The team panel shows moves, items, abilities, and stats, and can export the team to Showdown or PokéPaste. Deployed on Cloudflare Workers, with game files served from R2."
             ]}
             technologies={["Next.js", "React", "TypeScript", "C++", "WebAssembly", "Cloudflare Workers"]}
+            screenshots={[{
+                src: nwordleBattle,
+                alt: "N's Wordle with the DS console showing N's intro and the Fight menu, next to today's randomized six-Pokémon team",
+                caption: "N's Wordle daily challenge with today's randomized team."
+            }]}
         />,
         <ProjectItem
             key="poststash"
