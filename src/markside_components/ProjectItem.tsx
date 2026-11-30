@@ -112,6 +112,20 @@ export const ALL_PROJECT_ITEMS: Map<string, JSX.Element[]> = new Map<string, JSX
             }]}
         />,
         <ProjectItem
+            key="nwordle"
+            title="N's Wordle"
+            expandable={true}
+            description={["A daily browser challenge that replays the final N battle from Pokémon Black with a randomized six-Pokémon team, running the original game in an emulator."]}
+            subtext="Daily mode gives every player the same team each UTC day; free play rolls a new team on every restart."
+            link="https://nwordle.n-random-battle.workers.dev"
+            details={[
+                "Runs melonDS compiled to WebAssembly in a dedicated worker, with audio through an AudioWorklet. A small C++ bridge hooks the battle's initialization to swap in the player's party and detect the result, without patching the game itself.",
+                "Teams are generated from a seed: six unique level-50 species from Generations 1–5, each using a complete Pokémon Showdown Random Battle set that was validated offline, with randomized IVs, EVs, and natures that still respect each set's constraints.",
+                "The team panel shows moves, items, abilities, and stats, and can export the team to Showdown or PokéPaste. Deployed on Cloudflare Workers, with game files served from R2."
+            ]}
+            technologies={["Next.js", "React", "TypeScript", "C++", "WebAssembly", "Cloudflare Workers"]}
+        />,
+        <ProjectItem
             key="poststash"
             title="Poststash"
             expandable={true}
